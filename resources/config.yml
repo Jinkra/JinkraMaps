@@ -1,0 +1,18 @@
+# 改完要重启 Bingo 服才生效
+
+# 池里备多少张地图
+maps: 30
+# 每张图提前生成的范围：从 0,0 往四面各多少格。
+# 要比 BingoReloaded 的 teleportMaxDistance（开局随机传送范围）大，多出来的是给玩家跑的
+radius: 3000
+nether-radius: 1000
+
+# 所有子服都没人多少秒后才开始生成；任何一个服有人就暂停
+idle-seconds: 60
+# 同时生成多少个区块，越大越快、越占 CPU
+parallel-chunks: 64
+# 除 Bingo 外还要看哪些子服有没有人（端口在各服的 server.properties）。加了新子服记得写进来
+other-servers:
+  - 127.0.0.1:30066
+  - 127.0.0.1:30067
+  - 127.0.0.1:30069

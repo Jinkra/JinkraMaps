@@ -1,0 +1,14 @@
+name: JinkraMaps
+version: 1.0.0
+main: cn.jinkra.maps.JinkraMaps
+api-version: '1.21'
+author: Jinkra
+description: Bingo 地图池，没人时提前生成，每局换新图
+depend: [BingoReloaded]
+commands:
+  jmaps:
+    description: 看地图池状态
+    permission: jinkramaps.admin
+permissions:
+  jinkramaps.admin:
+    default: op
