@@ -147,12 +147,18 @@ public final class JinkraMaps extends JavaPlugin implements Listener {
 
     // ---------- 等待区保护 ----------
 
-    /** 在等待区一直有生命恢复，离开就收回。只收无限时长的，不碰比赛里吃金苹果得到的。 */
+    /** 在等待区一直有生命恢复和饱和（回饱食度，免得饿死），离开就收回。只收无限时长的，不碰比赛里吃东西得到的。 */
     private void protect(Player p) {
-        PotionEffect now = p.getPotionEffect(PotionEffectType.REGENERATION);
-        if (p.getWorld().getName().equals(lobby)) {
-            if (now == null || !now.isInfinite()) p.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, PotionEffect.INFINITE_DURATION, 1, true, false, true));
-        } else if (now != null && now.isInfinite()) p.removePotionEffect(PotionEffectType.REGENERATION);
+        boolean in = p.getWorld().getName().equals(lobby);
+        keep(p, PotionEffectType.REGENERATION, 1, in);
+        keep(p, PotionEffectType.SATURATION, 0, in);
+    }
+
+    private static void keep(Player p, PotionEffectType type, int level, boolean in) {
+        PotionEffect now = p.getPotionEffect(type);
+        boolean ours = now != null && now.isInfinite();
+        if (in && !ours) p.addPotionEffect(new PotionEffect(type, PotionEffect.INFINITE_DURATION, level, true, false, true));
+        else if (!in && ours) p.removePotionEffect(type);
     }
 
     /** 出生点很高，一次摔死的话生命恢复救不了，所以等待区不算摔落伤害。 */
